@@ -75,6 +75,13 @@
 
 以后配置 GitHub Actions 自动发布时，`EDGE_PRODUCT_ID` 直接填上面的 Product ID。
 
+### 凭证分类与安全
+
+- `EDGE_PRODUCT_ID`、`EDGE_STORE_ID`、`EDGE_CRX_ID` 都是**公开标识**：会出现在商店 URL、扩展页面或 Partner Center 地址里，放进仓库文档不会带来安全风险，别人拿到也不能调用发布 API。
+- `EDGE_CLIENT_ID` 和 `EDGE_API_KEY` 属于**敏感凭证**，绝对不能提交到 GitHub；GitHub Actions 中放到仓库 Settings → Secrets and variables → Actions，本地脚本使用被 `.gitignore` 忽略的 `.env`（模板见 `.env.example`）。
+- `EDGE_API_KEY` 约 72 天过期，请定期在 Partner Center 轮换并更新 Secret。
+
+
 ## 6. 提交审核与发布
 
 1. 点击 **Publish** 提交认证
