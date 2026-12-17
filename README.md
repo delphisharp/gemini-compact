@@ -13,7 +13,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 ### 功能
 
 - 正文与输入框字号可调（默认 14px，原版 17px）
-- 行高可调（默认 0 = 浏览器默认行高）
+- 行高可调（默认 0 = 最小行高，映射为 CSS `line-height: 1`）
 - 取消 708px 居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
 - 输入框拉宽到整行，最小/最大高度、圆角可调（默认最小 110px、最大 320px、圆角 0）
 - 用户提问气泡紧凑化：对齐方式（左/右）、圆角（默认 0）可调
@@ -35,7 +35,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 | 选项 | 默认值 | 说明 |
 | --- | --- | --- |
 | 正文字号 (px) | `14` | 正文和输入框字号 |
-| 行高 | `0` | `0` 表示浏览器默认行高；可填 `1.2`–`2.2` |
+| 行高 | `0` | 默认 0 = 最小行高（映射为 CSS `line-height: 1`）；可填 1–2.2 |
 | 字体族 | 留空 | 留空使用 Gemini 自带字体；可填 `monospace` 等 |
 | 内容左留白 (px) | `12` | 对话内容距左侧的留白 |
 | 输入框最小高度 (px) | `110` | 输入框默认高度 |
@@ -53,6 +53,8 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 
 - 只使用公开的 `data-test-id` / `data-testid` 钩子和结构选择器（`:has()`），不依赖 Gemini 混淆后的 class 名；如果 Google 大改 DOM，可能需要更新选择器。
 - 不修改页面 DOM、不发网络请求，仅申请 `storage` 权限用于保存设置。
+- 图标为自绘「GC」标志（G 在左上、C 在右下），不使用 Google 标志。
+- 准备发布到 Microsoft Edge 加载项：步骤见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)，商店文案见 [`store-assets/listing.md`](store-assets/listing.md)，Logo/截图在 `store-assets/`；运行 `./scripts/package.sh` 生成上传用 zip。
 - 也可直接修改 `gemini-compact.css` 顶部的 CSS 变量作为默认值。
 
 ### 目录结构
@@ -63,6 +65,11 @@ content.js           # 读取设置并实时覆盖 CSS 变量
 popup.html/css/js    # 设置面板（中英文）
 manifest.json        # Manifest V3
 _locales/            # 扩展名称/描述的中英文本地化
+icons/               # 16/32/48/128 图标（GC）
+store-assets/        # Edge 商店素材：300px Logo、1280×800 截图、中英文商店文案
+docs/PUBLISHING.md   # Edge 加载项发布步骤
+scripts/             # 图标生成与打包脚本
+PRIVACY.md           # 隐私政策（中英文）
 ```
 
 ---
@@ -72,7 +79,7 @@ _locales/            # 扩展名称/描述的中英文本地化
 ### Features
 
 - Adjustable body & composer font size (default 14px, original 17px)
-- Adjustable line height (default 0 = browser default)
+- Adjustable line height (default 0 = minimum line height, mapped to CSS `line-height: 1`)
 - Removes the centered 708px column: conversation is left-aligned and fills available width, with configurable left padding (default 12px)
 - Full-width composer with configurable min/max height and border radius (defaults: min 110px, max 320px, radius 0)
 - Compact user prompt bubble: alignment (left/right) and radius (default 0) are configurable
@@ -94,7 +101,7 @@ Click the extension icon in the toolbar to open the popup:
 | Option | Default | Description |
 | --- | --- | --- |
 | Font size (px) | `14` | Body & composer font size |
-| Line height | `0` | `0` = browser default; accepts `1.2`–`2.2` |
+| Line height | `0` | Default 0 = minimum line height (maps to CSS `line-height: 1`); accepts 1–2.2 |
 | Font family | empty | Empty = Gemini default font; e.g. `monospace` |
 | Content left padding (px) | `12` | Gap between conversation content and the left edge |
 | Composer min height (px) | `110` | Default composer height |
@@ -112,6 +119,8 @@ Changes apply instantly to open Gemini tabs and are stored in extension local st
 
 - Uses public `data-test-id` / `data-testid` hooks and structural selectors (`:has()`), avoiding Gemini's obfuscated class names. Selectors may need updates if Google changes the DOM.
 - Does not modify page DOM or make network requests; only the `storage` permission is requested to persist settings.
+- The icon is a custom "GC" mark (G top-left, C bottom-right), not a Google logo.
+- Publishing to Microsoft Edge Add-ons: see [`docs/PUBLISHING.md`](docs/PUBLISHING.md); store copy is in [`store-assets/listing.md`](store-assets/listing.md); logo/screenshot are in `store-assets/`; run `./scripts/package.sh` to build the upload zip.
 - You can also edit the CSS variables at the top of `gemini-compact.css` to change built-in defaults.
 
 ### Project layout
@@ -122,6 +131,11 @@ content.js           # Reads settings and overrides CSS variables live
 popup.html/css/js    # Settings popup (Chinese & English)
 manifest.json        # Manifest V3
 _locales/            # Localized extension name/description
+icons/               # 16/32/48/128 icons (GC)
+store-assets/        # Edge store assets: 300px logo, 1280×800 screenshot, listing copy
+docs/PUBLISHING.md   # Edge Add-ons submission guide
+scripts/             # Icon generator & packaging script
+PRIVACY.md           # Privacy policy (EN/ZH)
 ```
 
 ---

@@ -1,0 +1,77 @@
+# 发布到 Microsoft Edge 加载项商店 / Publish to Microsoft Edge Add-ons
+
+发布是免费的，流程是：打包 → 注册 Partner Center → 创建提交 → 填写商店信息 → 提交认证。
+
+## 1. 打包
+
+在项目根目录运行：
+
+```bash
+./scripts/package.sh
+```
+
+会生成 `dist/gemini-compact-v<版本号>.zip`，压缩包根目录直接是 `manifest.json`（这是上传要求），不包含 `store-assets/`、`docs/`、`scripts/` 和 README。
+
+上传前检查：
+
+- `manifest.json` 的 `version` 已递增（目前 `1.2.1`）
+- `icons/icon16/32/48/128.png` 和 `action.default_icon` 已配置
+- `manifest.json` 中 `name` / `description` 使用 `__MSG_*__` 并通过 `_locales/en`、`_locales/zh_CN` 提供中英文
+
+## 2. 注册开发者账号
+
+1. 打开 <https://partner.microsoft.com/dashboard/microsoftedge/overview>
+2. 使用 Microsoft 账号登录
+3. 按提示注册为 **Edge 扩展开发人员**（免费，可能需要完成账号/邮箱验证）
+
+## 3. 创建提交
+
+1. 在 Partner Center 进入 **Microsoft Edge** → **Overview** → **New submission**（或 Extensions → Create new extension）
+2. 上传第 1 步生成的 zip 包
+3. 等待包校验通过（会检查 manifest、图标、权限等）
+
+## 4. 填写商店信息（Store listing）
+
+可直接复制 `store-assets/listing.md` 中的中英文文案。需要准备：
+
+| 项目 | 素材 / 说明 |
+| --- | --- |
+| 扩展名称 | `Compact Gemini` / `Gemini 紧凑布局 (Compact Gemini)`（manifest 已按浏览器语言本地化） |
+| 简短描述 | 见 `store-assets/listing.md`（控制在 132 字符内） |
+| 详细描述 | 中英文各一份，见 `store-assets/listing.md` |
+| 商店 Logo 300×300 | `store-assets/logo-300.png` |
+| 截图（至少 1 张，1280×800） | `store-assets/screenshot-1280x800.png`（已在隐藏侧边栏的干净页面上生成，可自行替换） |
+| 隐私政策 URL | 发布仓库后可用 `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` |
+| 支持/主页 URL | `https://github.com/delphisharp/gemini-compact` |
+| 分类 | Productivity（效率） |
+| 搜索关键词 | gemini, compact, font size, theme, layout, 紧凑, 字号 |
+| 语言 | 添加 English 与 简体中文 两个语言版本 |
+
+### 权限与合规声明（认证时会问）
+
+- **Single purpose**：把 `gemini.google.com` 的页面样式调整为紧凑布局并保存显示偏好。
+- **permissions 说明**：仅 `storage`，用于在本地保存用户设置（字号、行高、颜色、语言等）。
+- **Host permission 说明**：内容脚本仅匹配 `https://gemini.google.com/*`，用于注入 CSS 并应用设置。
+- **Remote code**：未使用远程代码、eval 或外部脚本，全部资源随包提供。
+- **Data collection**：不收集、不上传任何数据；设置仅存本地。隐私政策见 `PRIVACY.md`。
+
+## 5. 测试说明（Notes for certification）
+
+提交表单里可填写：
+
+> No login or special account is required. After installing, open https://gemini.google.com (a conversation or a new chat), then click the extension icon to open the settings popup. Change font size, line height, input height/radius, alignment, or colors: changes apply immediately and persist after reloading the page. Reload the extension/page to verify persistence. The extension only injects CSS on gemini.google.com and stores settings locally.
+
+中文版：
+
+> 无需登录或特殊账号。安装后打开 https://gemini.google.com（任意对话或新对话），点击工具栏扩展图标打开设置面板。修改字号、行高、输入框高度/圆角、对齐方式或颜色后立即生效，刷新页面后设置仍保留。扩展仅在 gemini.google.com 注入 CSS，并在本地保存设置。
+
+## 6. 提交审核与发布
+
+1. 点击 **Publish** 提交认证
+2. 认证通常需要几个工作日；如需补充材料会收到 Partner Center 邮件/站内通知
+3. 通过后会获得类似 `https://microsoftedge.microsoft.com/addons/detail/<id>` 的商店链接
+4. 可把徽章和链接补充到 GitHub README，并创建 GitHub Release 上传 zip 包
+
+## 7. 更新版本
+
+每次更新：修改代码 → 递增 `manifest.json` 的 `version` → 重新运行 `./scripts/package.sh` → Partner Center 选择 **Update** 上传新 zip → 填写更新说明 → 提交。

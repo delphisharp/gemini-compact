@@ -12,8 +12,8 @@
   /* 正文/输入框字号，默认 14px（原版 17px）/ Font size, default 14px (original 17px) */
   --g-font-size: 14px;
 
-  /* 正文行高，normal 表示浏览器默认 / Line height, normal = browser default */
-  --g-line-height: normal;
+  /* 正文行高，默认 1（最紧凑不重叠）/ Line height, default 1 (tightest without overlap) */
+  --g-line-height: 1;
 
   /* 对话内容左留白 / Left padding of the conversation */
   --g-content-pad-left: 12px;

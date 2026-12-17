@@ -42,10 +42,11 @@
       v = String(v).trim();
 
       if (key === 'line_height') {
-        // 0 表示使用浏览器默认行高 / 0 means browser default line-height
+        // 0 = 最小行高（CSS line-height: 1，最紧凑且不重叠）
+        // 0 = minimum line height (CSS line-height: 1, tightest without overlap)
         const num = Number(v);
-        if (v === '' || !isNaN(num) && num <= 0) {
-          root.style.setProperty(def.prop, 'normal');
+        if (v === '' || isNaN(num) || num <= 1) {
+          root.style.setProperty(def.prop, '1');
         } else {
           root.style.setProperty(def.prop, v);
         }
