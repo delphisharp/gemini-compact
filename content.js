@@ -4,6 +4,7 @@
   const SETTINGS_VERSION = 2;
 
   const DEFAULTS = {
+    enabled: true,
     font_size: '14',
     line_height: '0',
     content_pad_left: '12',
@@ -37,6 +38,15 @@
   function apply(values) {
     const root = document.documentElement;
     if (!root) return;
+
+    // 总开关：关闭时给 html 加 data-gc-off，所有布局规则失效
+    // Master switch: when disabled, set data-gc-off on html so all layout rules stop applying
+    const enabled = !(values.enabled === false || values.enabled === 'false');
+    if (enabled) {
+      root.removeAttribute('data-gc-off');
+    } else {
+      root.setAttribute('data-gc-off', '1');
+    }
 
     for (const [key, def] of Object.entries(MAP)) {
       let v = values[key];

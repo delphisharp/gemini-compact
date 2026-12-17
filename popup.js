@@ -1,6 +1,7 @@
 const SETTINGS_VERSION = 2;
 
 const DEFAULTS = {
+  enabled: true,
   font_size: '14',
   line_height: '0',
   content_pad_left: '12',
@@ -25,13 +26,14 @@ const FIELDS = [
   'language'
 ];
 
-const CHECKBOXES = ['bubble_bg_enabled', 'chat_bg_enabled'];
+const CHECKBOXES = ['enabled', 'bubble_bg_enabled', 'chat_bg_enabled'];
 const COLORS = ['bubble_bg', 'chat_bg'];
 
 const I18N = {
   zh: {
     title: 'Gemini 紧凑布局',
     reset: '恢复默认',
+    enableLabel: '启用',
     language: '界面语言',
     langAuto: '跟随浏览器',
     langZh: '简体中文',
@@ -56,6 +58,7 @@ const I18N = {
   en: {
     title: 'Compact Gemini',
     reset: 'Reset',
+    enableLabel: 'Enabled',
     language: 'Language',
     langAuto: 'Browser default',
     langZh: '简体中文',
@@ -114,6 +117,8 @@ function updateColorInputs() {
     if (!cb || !input) continue;
     input.disabled = !cb.checked;
   }
+  const master = document.getElementById('enabled');
+  if (master) document.body.classList.toggle('off', !master.checked);
 }
 
 function fill(values) {

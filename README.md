@@ -35,6 +35,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 
 | 选项 | 默认值 | 说明 |
 | --- | --- | --- |
+| 启用 | 开启 | 总开关，关闭后立即恢复 Gemini 原始样式，不改动其他设置 |
 | 正文字号 (px) | `14` | 正文和输入框字号 |
 | 行高 | `0` | 默认 0 = 最小行高（映射为 CSS `line-height: 1`）；可填 1–2.2 |
 | 字体族 | 留空 | 留空使用 Gemini 自带字体；可填 `monospace` 等 |
@@ -83,6 +84,7 @@ PRIVACY.md           # 隐私政策（中英文）
 
 ### Features
 
+- Master **Enabled** switch at the top of the popup: temporarily turn off all extension styling to compare with the original page, without touching other settings
 - Adjustable body & composer font size (default 14px, original 17px)
 - Adjustable line height (default 0 = minimum line height, mapped to CSS `line-height: 1`)
 - Removes the centered 708px column: conversation is left-aligned and fills available width, with configurable left padding (default 12px)
@@ -106,6 +108,7 @@ Click the extension icon in the toolbar to open the popup:
 
 | Option | Default | Description |
 | --- | --- | --- |
+| Enabled | On | Master switch: immediately restore Gemini's original styles while keeping all other settings |
 | Font size (px) | `14` | Body & composer font size |
 | Line height | `0` | Default 0 = minimum line height (maps to CSS `line-height: 1`); accepts 1–2.2 |
 | Font family | empty | Empty = Gemini default font; e.g. `monospace` |

@@ -12,14 +12,41 @@ body {
 header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
 h1 {
-  margin: 0;
+  margin: 0 auto 0 0;
   font-size: 14px;
   font-weight: 600;
+}
+
+.enable {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #444;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.enable input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* 关闭时把其余设置视觉上变淡 */
+body.off main,
+body.off footer {
+  opacity: 0.45;
+}
+
+body.off header h1 {
+  color: #777;
 }
 
 .link {

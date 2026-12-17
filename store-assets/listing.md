@@ -12,6 +12,7 @@ Make Gemini compact: smaller fonts, left-aligned content, taller composer, custo
 Compact Gemini makes gemini.google.com denser and closer to a terminal-style reading layout.
 
 Features:
+- Master Enabled switch in the popup to temporarily turn the extension off and compare with the original Gemini layout
 - Adjustable font size (default 14px) and line height (default 0 = tightest, CSS line-height 1)
 - Removes the centered narrow column: content is left-aligned and fills the available width, with adjustable left padding (default 12px)
 - Uniform adjustable spacing between paragraphs, headings, lists and code blocks (default 10px)
@@ -48,6 +49,7 @@ Privacy:
 让 gemini.google.com 更紧凑、更接近终端阅读习惯。
 
 功能：
+- 设置面板顶部「启用」总开关：临时关闭插件效果，方便与原版对比
 - 正文字号（默认 14px）与行高（默认 0 = 最紧凑，映射为 CSS line-height 1）可调
 - 取消居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
 - 段落、标题、列表、代码块之间的间距统一可调（默认 10px，修正原版大间距）
@@ -78,5 +80,5 @@ Privacy:
 | --- | --- | --- |
 | Store logo 300×300 PNG | `store-assets/logo-300.png` | G top-left, C bottom-right |
 | Screenshot 1280×800 PNG | `store-assets/screenshot-1280x800.png` | Clean Gemini page, sidebar hidden |
-| Package zip | `dist/gemini-compact-v1.2.2.zip` | Built by `./scripts/package.sh` |
+| Package zip | `dist/gemini-compact-v1.2.3.zip` | Built by `./scripts/package.sh` |
 | Privacy policy URL | `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` | |

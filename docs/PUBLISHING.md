@@ -14,7 +14,7 @@
 
 上传前检查：
 
-- `manifest.json` 的 `version` 已递增（目前 `1.2.2`）
+- `manifest.json` 的 `version` 已递增（目前 `1.2.3`）
 - `icons/icon16/32/48/128.png` 和 `action.default_icon` 已配置
 - `manifest.json` 中 `name` / `description` 使用 `__MSG_*__` 并通过 `_locales/en`、`_locales/zh_CN` 提供中英文
 
