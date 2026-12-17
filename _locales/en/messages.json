@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDesc": {
-    "message": "Make gemini.google.com compact and terminal-like: smaller fonts, left-aligned content, taller composer, plus configurable colors and language.",
+    "message": "Compact Gemini: smaller fonts, left-aligned content, taller composer, custom colors and Chinese/English UI.",
     "description": "Extension description"
   },
   "extActionTitle": {

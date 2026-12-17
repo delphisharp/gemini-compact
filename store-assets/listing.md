@@ -9,11 +9,11 @@ Make Gemini compact: smaller fonts, left-aligned content, taller composer, custo
 
 **Detailed description**:
 
-Compact Gemini makes gemini.google.com denser and closer to a terminal-style reading layout.
+Compact Gemini makes the Gemini web app denser and closer to a terminal-style reading layout.
 
 Features:
-- Master Enabled switch in the popup to temporarily turn the extension off and compare with the original Gemini layout
-- Adjustable font size (default 14px) and line height (default 0 = tightest, CSS line-height 1)
+- Master Enabled switch in the popup to temporarily turn the extension off and compare with the original layout
+- Adjustable font size (default 14px) and line height (default 0 = tightest)
 - Removes the centered narrow column: content is left-aligned and fills the available width, with adjustable left padding (default 12px)
 - Uniform adjustable spacing between paragraphs, headings, lists and code blocks (default 10px)
 - Full-width composer with adjustable min/max height (default 110px / 320px) and border radius (default 0)
@@ -26,8 +26,12 @@ Features:
 
 Privacy:
 - No data collection, no analytics, no network requests, no remote code
-- Settings are stored locally via chrome.storage.local
-- Only runs on https://gemini.google.com/*
+- Settings are stored locally in the browser
+- Only applies on the Gemini web app
+
+Permissions:
+- storage: save your display preferences locally
+- fontSettings: only read the installed system font list for the font picker (does not modify browser font settings)
 
 **Permissions**:
 - storage: save your display preferences locally
@@ -48,25 +52,29 @@ Privacy:
 
 **详细描述**：
 
-让 gemini.google.com 更紧凑、更接近终端阅读习惯。
+让 Gemini 网页更紧凑、更接近终端阅读习惯。
 
 功能：
 - 设置面板顶部「启用」总开关：临时关闭插件效果，方便与原版对比
-- 正文字号（默认 14px）与行高（默认 0 = 最紧凑，映射为 CSS line-height 1）可调
+- 正文字号（默认 14）与行高可调
 - 取消居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
-- 段落、标题、列表、代码块之间的间距统一可调（默认 10px，修正原版大间距）
-- 输入框拉宽到整行，最小/最大高度（默认 110px / 320px）与圆角（默认 0）可调
-- 用户提问气泡：左/右对齐、圆角（默认 0）可调，可选自定义背景色
+- 段落、标题、列表、代码块之间的间距统一可调（默认 10px）
+- 输入框拉宽到整行，最小/最大高度（默认 110px / 320px）与圆角可调
+- 用户提问气泡：左/右对齐、圆角可调，可选自定义背景色
 - 可选自定义整个会话区域背景色
-- 字体族下拉候选动态读取系统已安装字体（支持输入增量过滤，非硬编码列表）
+- 字体族下拉候选动态读取系统已安装字体，支持输入增量筛选
 - 界面语言：跟随浏览器 / 简体中文 / English
 - 修改立即生效于已打开的 Gemini 标签页，并在本地保存
 - 一键恢复默认
 
 隐私：
 - 不收集数据、无统计、无网络请求、无远程代码
-- 设置通过 chrome.storage.local 保存在本地
-- 仅在 https://gemini.google.com/* 运行
+- 设置仅保存在浏览器本地存储中
+- 仅在 Gemini 网页上生效
+
+权限说明：
+- storage：仅用于本地保存显示偏好设置
+- fontSettings：仅用于读取系统已安装字体列表以填充字体下拉候选（不会修改浏览器字体设置）
 
 **权限说明**：
 - storage：仅用于本地保存显示偏好设置
@@ -84,5 +92,5 @@ Privacy:
 | --- | --- | --- |
 | Store logo 300×300 PNG | `store-assets/logo-300.png` | G top-left, C bottom-right |
 | Screenshot 1280×800 PNG | `store-assets/screenshot-1280x800.png` | Clean Gemini page, sidebar hidden |
-| Package zip | `dist/gemini-compact-v1.2.4.zip` | Built by `./scripts/package.sh` |
+| Package zip | `dist/gemini-compact-v1.2.5.zip` | Built by `./scripts/package.sh` |
 | Privacy policy URL | `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` | |

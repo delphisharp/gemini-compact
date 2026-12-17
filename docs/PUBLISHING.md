@@ -14,7 +14,7 @@
 
 上传前检查：
 
-- `manifest.json` 的 `version` 已递增（目前 `1.2.4`）
+- `manifest.json` 的 `version` 已递增（目前 `1.2.5`）
 - `icons/icon16/32/48/128.png` 和 `action.default_icon` 已配置
 - `manifest.json` 中 `name` / `description` 使用 `__MSG_*__` 并通过 `_locales/en`、`_locales/zh_CN` 提供中英文
 
@@ -64,6 +64,16 @@
 中文版：
 
 > 无需登录或特殊账号。安装后打开 https://gemini.google.com（任意对话或新对话），点击工具栏扩展图标打开设置面板。修改字号、行高、输入框高度/圆角、对齐方式或颜色后立即生效，刷新页面后设置仍保留。扩展仅在 gemini.google.com 注入 CSS，并在本地保存设置。
+
+## 5.1 已提交记录（v1.2.5）
+
+- Store ID：`0RDCKDWDJT7F`
+- Product ID：`cdeae80f-896f-4b03-8c45-b7a36aade4e3`
+- CRX ID：`lnekclhkahdfjcgafihplplfjdlbffdm`
+- 状态：In review（提交于 2026-12-17，微软审核约需 7 个工作日）
+- 商店链接上架后可在扩展概览页获取
+
+以后配置 GitHub Actions 自动发布时，`EDGE_PRODUCT_ID` 直接填上面的 Product ID。
 
 ## 6. 提交审核与发布
 
