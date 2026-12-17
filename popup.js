@@ -42,6 +42,10 @@ const I18N = {
     lineHeight: '行高',
     fontFamily: '字体族',
     fontFamilyPlaceholder: '留空 = Gemini 默认字体',
+    fontToggleLabel: '展开/收起字体列表',
+    fontLoading: '正在读取系统字体…',
+    fontNoMatch: '没有匹配的字体，可直接输入',
+    fontUnavailable: '无法读取系统字体列表：请在 edge://extensions 刷新扩展后再试，仍可直接输入字体名',
     contentPadLeft: '内容左留白 (px)',
     blockGap: '段落间距 (px)',
     inputMinHeight: '输入框最小高度 (px)',
@@ -67,6 +71,10 @@ const I18N = {
     lineHeight: 'Line height',
     fontFamily: 'Font family',
     fontFamilyPlaceholder: 'Empty = Gemini default font',
+    fontToggleLabel: 'Show or hide font list',
+    fontLoading: 'Loading system fonts…',
+    fontNoMatch: 'No matching font — you can type any name',
+    fontUnavailable: 'Cannot read system fonts: reload the extension on edge://extensions and try again. You can still type any font name.',
     contentPadLeft: 'Content left padding (px)',
     blockGap: 'Block spacing (px)',
     inputMinHeight: 'Composer min height (px)',
@@ -96,6 +104,11 @@ function resolveLang(lang) {
   return browserLang();
 }
 
+function tr(key) {
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  return (I18N[lang] && I18N[lang][key]) || key;
+}
+
 function applyLang(langSetting) {
   const lang = resolveLang(langSetting);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -108,6 +121,13 @@ function applyLang(langSetting) {
     const key = el.getAttribute('data-i18n-placeholder');
     if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
   });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    if (dict[key] !== undefined) el.setAttribute('title', dict[key]);
+  });
+  // 菜单若正在显示，同步刷新其中的空状态文案
+  const menu = document.getElementById('font-menu');
+  if (menu && !menu.hidden) renderFontMenu(lastFilter);
 }
 
 function updateColorInputs() {
@@ -166,6 +186,192 @@ function saveSoon() {
   }, 120);
 }
 
+/* ---------------- 字体族：动态系统字体下拉（可输入过滤） ---------------- */
+
+let systemFonts = [];
+let fontLoadState = 'loading'; // loading | ready | unavailable
+let lastFilter = null;
+let activeFontIndex = -1;
+
+function openFontMenu(filter) {
+  const menu = document.getElementById('font-menu');
+  const input = document.getElementById('font_family');
+  if (!menu || !input) return;
+  lastFilter = filter;
+  activeFontIndex = -1;
+  renderFontMenu(filter);
+  menu.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+}
+
+function closeFontMenu() {
+  const menu = document.getElementById('font-menu');
+  const input = document.getElementById('font_family');
+  if (!menu || !input) return;
+  menu.hidden = true;
+  input.setAttribute('aria-expanded', 'false');
+  activeFontIndex = -1;
+}
+
+function selectFont(name) {
+  const input = document.getElementById('font_family');
+  if (!input) return;
+  input.value = name;
+  closeFontMenu();
+  saveSoon();
+}
+
+function renderFontMenu(filter) {
+  const menu = document.getElementById('font-menu');
+  const input = document.getElementById('font_family');
+  if (!menu || !input) return;
+  menu.textContent = '';
+
+  if (fontLoadState !== 'ready') {
+    const empty = document.createElement('div');
+    empty.className = 'combo-empty';
+    empty.textContent = tr(fontLoadState === 'unavailable' ? 'fontUnavailable' : 'fontLoading');
+    menu.appendChild(empty);
+    return;
+  }
+
+  const q = filter === null || filter === undefined ? '' : String(filter).trim().toLowerCase();
+  const matches = q ? systemFonts.filter((f) => f.search.includes(q)) : systemFonts;
+
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'combo-empty';
+    empty.textContent = tr('fontNoMatch');
+    menu.appendChild(empty);
+    return;
+  }
+
+  const current = input.value.trim();
+  const frag = document.createDocumentFragment();
+  for (const font of matches) {
+    const item = document.createElement('div');
+    item.className = 'combo-item' + (font.value === current ? ' selected' : '');
+    item.setAttribute('role', 'option');
+    item.textContent = font.value;
+    if (font.label && font.label !== font.value) {
+      const alias = document.createElement('span');
+      alias.className = 'combo-item-alias';
+      alias.textContent = font.label;
+      item.appendChild(alias);
+    }
+    item.title = font.label && font.label !== font.value ? font.value + ' · ' + font.label : font.value;
+    item.dataset.value = font.value;
+    item.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      selectFont(font.value);
+    });
+    frag.appendChild(item);
+  }
+  menu.appendChild(frag);
+}
+
+function setActiveFontItem(index) {
+  const menu = document.getElementById('font-menu');
+  if (!menu) return;
+  const items = [...menu.querySelectorAll('.combo-item')];
+  if (!items.length) return;
+  activeFontIndex = (index + items.length) % items.length;
+  items.forEach((el, i) => el.classList.toggle('active', i === activeFontIndex));
+  items[activeFontIndex].scrollIntoView({ block: 'nearest' });
+}
+
+function loadSystemFonts() {
+  const done = (fonts) => {
+    const seen = new Set();
+    const list = [];
+    for (const f of fonts || []) {
+      const value = String((f && (f.fontId || f.displayName)) || '').trim();
+      const label = String((f && (f.displayName || f.fontId)) || '').trim();
+      if (!value || seen.has(value)) continue;
+      seen.add(value);
+      list.push({ value, label, search: (value + ' ' + label).toLowerCase() });
+    }
+    list.sort((a, b) => a.value.localeCompare(b.value, undefined, { sensitivity: 'base' }));
+    systemFonts = list;
+    fontLoadState = list.length ? 'ready' : 'unavailable';
+    const menu = document.getElementById('font-menu');
+    if (menu && !menu.hidden) renderFontMenu(lastFilter);
+  };
+  const fail = () => {
+    fontLoadState = 'unavailable';
+    systemFonts = [];
+    const menu = document.getElementById('font-menu');
+    if (menu && !menu.hidden) renderFontMenu(lastFilter);
+  };
+  try {
+    if (chrome.fontSettings && chrome.fontSettings.getFontList) {
+      chrome.fontSettings.getFontList().then(done).catch(fail);
+    } else {
+      fail();
+    }
+  } catch (e) {
+    fail();
+  }
+}
+
+function initFontCombo() {
+  const input = document.getElementById('font_family');
+  const toggle = document.getElementById('font-toggle');
+  const menu = document.getElementById('font-menu');
+  const combo = document.getElementById('font-combo');
+  if (!input || !toggle || !menu || !combo) return;
+
+  input.addEventListener('focus', () => openFontMenu(null));
+  input.addEventListener('click', () => {
+    if (menu.hidden) openFontMenu(null);
+  });
+  input.addEventListener('input', () => openFontMenu(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeFontMenu();
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (menu.hidden) openFontMenu(input.value.trim() ? input.value : null);
+      setActiveFontItem(activeFontIndex + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (menu.hidden) openFontMenu(input.value.trim() ? input.value : null);
+      setActiveFontItem(activeFontIndex - 1);
+    } else if (e.key === 'Enter' && !menu.hidden && activeFontIndex >= 0) {
+      e.preventDefault();
+      const items = [...menu.querySelectorAll('.combo-item')];
+      const item = items[activeFontIndex];
+      if (item) selectFont(item.dataset.value);
+    }
+  });
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (menu.hidden) {
+      input.focus();
+      openFontMenu(null);
+    } else {
+      closeFontMenu();
+    }
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (menu.hidden) return;
+    if (!combo.contains(e.target)) closeFontMenu();
+  });
+
+  combo.addEventListener('focusout', (e) => {
+    if (menu.hidden) return;
+    const next = e.relatedTarget;
+    if (!next || !combo.contains(next)) closeFontMenu();
+  });
+
+  loadSystemFonts();
+}
+
 function init() {
   try {
     chrome.storage.local.get('geminiCompact', (res) => {
@@ -208,6 +414,8 @@ function init() {
     el.addEventListener('input', saveSoon);
     el.addEventListener('change', saveSoon);
   }
+
+  initFontCombo();
 
   document.getElementById('reset').addEventListener('click', () => {
     chrome.storage.local.remove('geminiCompact', () => {

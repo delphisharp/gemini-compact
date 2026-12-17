@@ -14,7 +14,7 @@
 
 上传前检查：
 
-- `manifest.json` 的 `version` 已递增（目前 `1.2.3`）
+- `manifest.json` 的 `version` 已递增（目前 `1.2.4`）
 - `icons/icon16/32/48/128.png` 和 `action.default_icon` 已配置
 - `manifest.json` 中 `name` / `description` 使用 `__MSG_*__` 并通过 `_locales/en`、`_locales/zh_CN` 提供中英文
 
@@ -50,7 +50,7 @@
 ### 权限与合规声明（认证时会问）
 
 - **Single purpose**：把 `gemini.google.com` 的页面样式调整为紧凑布局并保存显示偏好。
-- **permissions 说明**：仅 `storage`，用于在本地保存用户设置（字号、行高、颜色、语言等）。
+- **permissions 说明**：`storage` 用于在本地保存用户设置（字号、行高、颜色、语言等）；`fontSettings` 仅用于调用 `getFontList()` 读取系统已安装字体列表，供字体下拉候选使用，不修改浏览器字体设置。
 - **Host permission 说明**：内容脚本仅匹配 `https://gemini.google.com/*`，用于注入 CSS 并应用设置。
 - **Remote code**：未使用远程代码、eval 或外部脚本，全部资源随包提供。
 - **Data collection**：不收集、不上传任何数据；设置仅存本地。隐私政策见 `PRIVACY.md`。

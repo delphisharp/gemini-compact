@@ -19,6 +19,7 @@ Features:
 - Full-width composer with adjustable min/max height (default 110px / 320px) and border radius (default 0)
 - User prompt bubbles: adjustable left/right alignment and border radius (default 0), optional custom background color
 - Optional custom background color for the whole conversation area
+- Font family picker populated dynamically from installed system fonts (with incremental filtering)
 - Interface language: Browser default / 简体中文 / English
 - Changes apply instantly to open Gemini tabs and are saved locally
 - One-click Reset to defaults
@@ -30,6 +31,7 @@ Privacy:
 
 **Permissions**:
 - storage: save your display preferences locally
+- fontSettings: only read the installed system font list for the font picker (does not modify browser font settings)
 
 **Category**: Productivity
 
@@ -56,6 +58,7 @@ Privacy:
 - 输入框拉宽到整行，最小/最大高度（默认 110px / 320px）与圆角（默认 0）可调
 - 用户提问气泡：左/右对齐、圆角（默认 0）可调，可选自定义背景色
 - 可选自定义整个会话区域背景色
+- 字体族下拉候选动态读取系统已安装字体（支持输入增量过滤，非硬编码列表）
 - 界面语言：跟随浏览器 / 简体中文 / English
 - 修改立即生效于已打开的 Gemini 标签页，并在本地保存
 - 一键恢复默认
@@ -67,6 +70,7 @@ Privacy:
 
 **权限说明**：
 - storage：仅用于本地保存显示偏好设置
+- fontSettings：仅用于读取系统已安装字体列表以填充字体下拉候选（不会修改浏览器字体设置）
 
 **分类**：效率 (Productivity)
 
@@ -80,5 +84,5 @@ Privacy:
 | --- | --- | --- |
 | Store logo 300×300 PNG | `store-assets/logo-300.png` | G top-left, C bottom-right |
 | Screenshot 1280×800 PNG | `store-assets/screenshot-1280x800.png` | Clean Gemini page, sidebar hidden |
-| Package zip | `dist/gemini-compact-v1.2.3.zip` | Built by `./scripts/package.sh` |
+| Package zip | `dist/gemini-compact-v1.2.4.zip` | Built by `./scripts/package.sh` |
 | Privacy policy URL | `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` | |

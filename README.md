@@ -38,7 +38,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 | 启用 | 开启 | 总开关，关闭后立即恢复 Gemini 原始样式，不改动其他设置 |
 | 正文字号 (px) | `14` | 正文和输入框字号 |
 | 行高 | `0` | 默认 0 = 最小行高（映射为 CSS `line-height: 1`）；可填 1–2.2 |
-| 字体族 | 留空 | 留空使用 Gemini 自带字体；可填 `monospace` 等 |
+| 字体族 | 留空 | 下拉候选由浏览器 API 动态读取当前系统已安装字体（非硬编码），支持输入增量过滤，也可手动输入任意字体；留空使用 Gemini 自带字体 |
 | 内容左留白 (px) | `12` | 对话内容距左侧的留白 |
 | 段落间距 (px) | `10` | 段落、标题、列表、代码块之间的间距（原版标题/代码块前为 40px） |
 | 输入框最小高度 (px) | `110` | 输入框默认高度 |
@@ -57,7 +57,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 ### 说明
 
 - 只使用公开的 `data-test-id` / `data-testid` 钩子和结构选择器（`:has()`），不依赖 Gemini 混淆后的 class 名；如果 Google 大改 DOM，可能需要更新选择器。
-- 不修改页面 DOM、不发网络请求，仅申请 `storage` 权限用于保存设置。
+- 不修改页面 DOM、不发网络请求；申请 `storage` 权限本地保存设置，`fontSettings` 权限仅用于读取系统字体列表填充字体下拉框（不会修改浏览器字体设置）。
 - 图标为自绘「GC」标志（G 在左上、C 在右下），不使用 Google 标志。
 - 准备发布到 Microsoft Edge 加载项：步骤见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)，商店文案见 [`store-assets/listing.md`](store-assets/listing.md)，Logo/截图在 `store-assets/`；运行 `./scripts/package.sh` 生成上传用 zip。
 - 首次上架后在 GitHub 配置 `EDGE_PRODUCT_ID` / `EDGE_CLIENT_ID` / `EDGE_API_KEY` Secrets，推送 `v*` tag 即可由 GitHub Actions 自动上传并提交 Edge 新版本认证（见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md) 第 8 节）。
@@ -111,7 +111,7 @@ Click the extension icon in the toolbar to open the popup:
 | Enabled | On | Master switch: immediately restore Gemini's original styles while keeping all other settings |
 | Font size (px) | `14` | Body & composer font size |
 | Line height | `0` | Default 0 = minimum line height (maps to CSS `line-height: 1`); accepts 1–2.2 |
-| Font family | empty | Empty = Gemini default font; e.g. `monospace` |
+| Font family | empty | Dropdown is populated dynamically from installed system fonts via browser API (not hardcoded), with incremental filtering; free text is also accepted. Empty = Gemini default font |
 | Content left padding (px) | `12` | Gap between conversation content and the left edge |
 | Block spacing (px) | `10` | Spacing between paragraphs, headings, lists and code blocks (original 40px before headings/code) |
 | Composer min height (px) | `110` | Default composer height |
@@ -130,7 +130,7 @@ If the toolbar popup occasionally does not appear, open the settings via **Exten
 ### Notes
 
 - Uses public `data-test-id` / `data-testid` hooks and structural selectors (`:has()`), avoiding Gemini's obfuscated class names. Selectors may need updates if Google changes the DOM.
-- Does not modify page DOM or make network requests; only the `storage` permission is requested to persist settings.
+- Does not modify page DOM or make network requests. `storage` persists settings locally; `fontSettings` is used only to read installed font names for the font picker (never modifies browser font settings).
 - The icon is a custom "GC" mark (G top-left, C bottom-right), not a Google logo.
 - Publishing to Microsoft Edge Add-ons: see [`docs/PUBLISHING.md`](docs/PUBLISHING.md); store copy is in [`store-assets/listing.md`](store-assets/listing.md); logo/screenshot are in `store-assets/`; run `./scripts/package.sh` to build the upload zip.
 - After the first manual listing, add `EDGE_PRODUCT_ID` / `EDGE_CLIENT_ID` / `EDGE_API_KEY` GitHub Secrets; pushing a `v*` tag makes GitHub Actions upload and submit new versions automatically (see section 8 of [`docs/PUBLISHING.md`](docs/PUBLISHING.md)).
