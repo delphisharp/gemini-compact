@@ -75,3 +75,45 @@
 ## 7. 更新版本
 
 每次更新：修改代码 → 递增 `manifest.json` 的 `version` → 重新运行 `./scripts/package.sh` → Partner Center 选择 **Update** 上传新 zip → 填写更新说明 → 提交。
+
+## 8. 用 GitHub Actions 自动发布后续版本
+
+**可以，但只能自动发布「已上架扩展的更新」**：
+
+- 首次创建商店条目、首次提交、修改商店元数据（名称、描述、截图等）仍必须在 Partner Center 手动完成。
+- 扩展首次发布后，后续的「上传新版本 zip → 提交认证」可以通过 **Microsoft Edge Add-ons Update REST API（v1.1）** 全自动，认证仍由微软人工/自动审核（可能需要几个工作日）。
+
+仓库已经内置工作流：`.github/workflows/publish-edge.yml`，在推送 `v*` tag 或手动 `workflow_dispatch` 时触发。
+
+### 一次性配置
+
+1. 首次在 Partner Center 发布扩展并等待上架
+2. 在 Partner Center 的扩展概览页复制 **Product ID**（形如 `d34f98f5-...` 的 GUID）
+3. 进入 **Microsoft Edge → Publish API**，如提示旧版界面先点 Enable，然后点 **Create API credentials**，得到 **Client ID** 和 **API key**
+4. 在 GitHub 仓库打开 **Settings → Secrets and variables → Actions**，添加 3 个 Repository secrets：
+   - `EDGE_PRODUCT_ID`：第 2 步的 Product ID
+   - `EDGE_CLIENT_ID`：第 3 步的 Client ID
+   - `EDGE_API_KEY`：第 3 步的 API key
+
+> 注意：Edge 的 API key **约 72 天后过期**，Partner Center 会提前发邮件提醒；到期前在 Publish API 页重新生成（或轮换）并更新 GitHub secret，否则自动发布会在 401 失败。
+
+### 后续发版
+
+只需改代码、把 `manifest.json` 的 `version` 递增，然后：
+
+```bash
+git commit -am "v1.2.2"
+git tag v1.2.2
+git push origin main --tags
+```
+
+工作流会：
+
+1. 运行 `./scripts/package.sh` 生成 zip
+2. 创建/更新 GitHub Release 并附上 zip
+3. 调用 Edge API：`POST /v1/products/{productId}/submissions/draft/package` 上传 zip → 轮询 `…/draft/package/operations/{operationId}` → `POST /v1/products/{productId}/submissions` 提交认证 → 轮询 `…/submissions/operations/{operationId}`
+
+也可以在 GitHub Actions 页面手动运行 **Publish to Edge Add-ons** 并填写审核备注。没配置 Secrets 时，工作流会自动跳过 Edge 上传，只发 GitHub Release。
+
+参考文档：<https://learn.microsoft.com/en-us/microsoft-edge/extensions/update/api/using-addons-api>
+

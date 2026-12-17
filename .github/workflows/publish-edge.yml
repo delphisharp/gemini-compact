@@ -1,0 +1,128 @@
+name: Publish to Edge Add-ons
+
+# 打 tag（如 v1.2.2）或手动触发时：
+# 1. 打包扩展 zip 并创建/更新 GitHub Release
+# 2. 通过 Edge Add-ons REST API 上传新版本并提交认证
+# 首次创建商店条目仍需在 Partner Center 手动完成，之后可用本工作流自动更新。
+#
+# 需要的 GitHub Secrets（Settings → Secrets and variables → Actions）：
+#   EDGE_PRODUCT_ID  Partner Center 里扩展的 Product ID（GUID）
+#   EDGE_CLIENT_ID   Partner Center → Publish API 生成的 Client ID
+#   EDGE_API_KEY     Partner Center → Publish API 生成的 API Key（约 72 天过期，需轮换）
+# 未配置这些 Secrets 时，只发布 GitHub Release，跳过 Edge 上传。
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 'Certification notes / 审核备注'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      EDGE_API_BASE: https://api.addons.microsoftedge.microsoft.com
+      EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+      EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+      EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+      RELEASE_NOTES: ${{ github.event.inputs.notes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build extension zip
+        id: build
+        run: |
+          ./scripts/package.sh
+          VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=dist/gemini-compact-v${VERSION}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update GitHub Release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ZIP="${{ steps.build.outputs.zip }}"
+          TAG="$GITHUB_REF_NAME"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --title "$TAG" --notes "Automated release $TAG"
+          fi
+
+      - name: Publish to Microsoft Edge Add-ons
+        env:
+          ZIP: ${{ steps.build.outputs.zip }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${EDGE_API_KEY:-}" ] || [ -z "${EDGE_CLIENT_ID:-}" ] || [ -z "${EDGE_PRODUCT_ID:-}" ]; then
+            echo "::notice::EDGE_PRODUCT_ID / EDGE_CLIENT_ID / EDGE_API_KEY secrets are not set — skipping Edge Add-ons publish."
+            exit 0
+          fi
+
+          API="$EDGE_API_BASE/v1/products/$EDGE_PRODUCT_ID"
+          AUTH=(-H "Authorization: ApiKey $EDGE_API_KEY" -H "X-ClientID: $EDGE_CLIENT_ID")
+          TMP="$(mktemp -d)"
+
+          location_of() {
+            tr -d '\r' < "$1" | awk 'tolower($1)=="location:" {print $2}' | tail -n 1
+          }
+
+          poll_operation() {
+            local url="$1" max="${2:-30}" i status body
+            for i in $(seq 1 "$max"); do
+              body="$(curl -sS "${AUTH[@]}" "$url")"
+              status="$(printf '%s' "$body" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("status", "") or "")' 2>/dev/null || true)"
+              echo "  status: ${status:-unknown} ($i/$max)"
+              case "$status" in
+                Succeeded) return 0 ;;
+                Failed)
+                  echo "::error::Edge operation failed: $body"
+                  return 1 ;;
+              esac
+              sleep 10
+            done
+            echo "::error::Timed out polling $url"
+            return 1
+          }
+
+          echo "==> Uploading $ZIP for version $VERSION"
+          code="$(curl -sS -o "$TMP/upload.json" -D "$TMP/upload.headers" -w '%{http_code}' \
+            -X POST "${AUTH[@]}" -H "Content-Type: application/zip" \
+            --data-binary "@$ZIP" "$API/submissions/draft/package")"
+          if [ "$code" != "202" ]; then
+            echo "::error::Upload failed with HTTP $code"
+            cat "$TMP/upload.json"
+            exit 1
+          fi
+          op_id="$(location_of "$TMP/upload.headers")"
+          op_id="${op_id##*/}"
+          echo "==> Waiting for package validation (operation $op_id)"
+          poll_operation "$API/submissions/draft/package/operations/$op_id" 30
+
+          notes="${RELEASE_NOTES:-Automated release v$VERSION from GitHub Actions}"
+          payload="$(python3 -c 'import json,sys; print(json.dumps({"notes": sys.argv[1]}))' "$notes")"
+          echo "==> Submitting for certification"
+          code="$(curl -sS -o "$TMP/submit.json" -D "$TMP/submit.headers" -w '%{http_code}' \
+            -X POST "${AUTH[@]}" -H "Content-Type: application/json" \
+            -d "$payload" "$API/submissions")"
+          if [ "$code" != "202" ]; then
+            echo "::error::Submit failed with HTTP $code"
+            cat "$TMP/submit.json"
+            exit 1
+          fi
+          op_id="$(location_of "$TMP/submit.headers")"
+          op_id="${op_id##*/}"
+          echo "==> Waiting for publish operation (operation $op_id)"
+          poll_operation "$API/submissions/operations/$op_id" 60
+          echo "Submitted to Microsoft Edge Add-ons. Certification continues on Microsoft's side."

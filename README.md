@@ -55,6 +55,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 - 不修改页面 DOM、不发网络请求，仅申请 `storage` 权限用于保存设置。
 - 图标为自绘「GC」标志（G 在左上、C 在右下），不使用 Google 标志。
 - 准备发布到 Microsoft Edge 加载项：步骤见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)，商店文案见 [`store-assets/listing.md`](store-assets/listing.md)，Logo/截图在 `store-assets/`；运行 `./scripts/package.sh` 生成上传用 zip。
+- 首次上架后在 GitHub 配置 `EDGE_PRODUCT_ID` / `EDGE_CLIENT_ID` / `EDGE_API_KEY` Secrets，推送 `v*` tag 即可由 GitHub Actions 自动上传并提交 Edge 新版本认证（见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md) 第 8 节）。
 - 也可直接修改 `gemini-compact.css` 顶部的 CSS 变量作为默认值。
 
 ### 目录结构
@@ -121,6 +122,7 @@ Changes apply instantly to open Gemini tabs and are stored in extension local st
 - Does not modify page DOM or make network requests; only the `storage` permission is requested to persist settings.
 - The icon is a custom "GC" mark (G top-left, C bottom-right), not a Google logo.
 - Publishing to Microsoft Edge Add-ons: see [`docs/PUBLISHING.md`](docs/PUBLISHING.md); store copy is in [`store-assets/listing.md`](store-assets/listing.md); logo/screenshot are in `store-assets/`; run `./scripts/package.sh` to build the upload zip.
+- After the first manual listing, add `EDGE_PRODUCT_ID` / `EDGE_CLIENT_ID` / `EDGE_API_KEY` GitHub Secrets; pushing a `v*` tag makes GitHub Actions upload and submit new versions automatically (see section 8 of [`docs/PUBLISHING.md`](docs/PUBLISHING.md)).
 - You can also edit the CSS variables at the top of `gemini-compact.css` to change built-in defaults.
 
 ### Project layout
