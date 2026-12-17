@@ -92,5 +92,5 @@ Permissions:
 | --- | --- | --- |
 | Store logo 300×300 PNG | `store-assets/logo-300.png` | G top-left, C bottom-right |
 | Screenshot 1280×800 PNG | `store-assets/screenshot-1280x800.png` | Clean Gemini page, sidebar hidden |
-| Package zip | `dist/gemini-compact-v1.2.5.zip` | Built by `./scripts/package.sh` |
+| Package zip | `dist/gemini-compact-v1.2.6.zip` | Built by `./scripts/package.sh` |
 | Privacy policy URL | `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` | |

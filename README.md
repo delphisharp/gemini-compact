@@ -56,7 +56,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 
 ### 说明
 
-- 只使用公开的 `data-test-id` / `data-testid` 钩子和结构选择器（`:has()`），不依赖 Gemini 混淆后的 class 名；如果 Google 大改 DOM，可能需要更新选择器。
+- 同时兼容 Gemini 新版 UI 与旧版 Angular UI（例如 Brave 中仍会返回旧版界面）；选择器基于公开属性与稳定语义 class，如 Google 大改 DOM 可能需要更新选择器。
 - 不修改页面 DOM、不发网络请求；申请 `storage` 权限本地保存设置，`fontSettings` 权限仅用于读取系统字体列表填充字体下拉框（不会修改浏览器字体设置）。
 - 图标为自绘「GC」标志（G 在左上、C 在右下），不使用 Google 标志。
 - 准备发布到 Microsoft Edge 加载项：步骤见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)，商店文案见 [`store-assets/listing.md`](store-assets/listing.md)，Logo/截图在 `store-assets/`；运行 `./scripts/package.sh` 生成上传用 zip。
@@ -129,7 +129,7 @@ If the toolbar popup occasionally does not appear, open the settings via **Exten
 
 ### Notes
 
-- Uses public `data-test-id` / `data-testid` hooks and structural selectors (`:has()`), avoiding Gemini's obfuscated class names. Selectors may need updates if Google changes the DOM.
+- Supports both the new Gemini UI and the legacy Angular UI (still served in Brave and some sessions). Selectors rely on public attributes and semantic classes; updates may be needed if Google changes the DOM again.
 - Does not modify page DOM or make network requests. `storage` persists settings locally; `fontSettings` is used only to read installed font names for the font picker (never modifies browser font settings).
 - The icon is a custom "GC" mark (G top-left, C bottom-right), not a Google logo.
 - Publishing to Microsoft Edge Add-ons: see [`docs/PUBLISHING.md`](docs/PUBLISHING.md); store copy is in [`store-assets/listing.md`](store-assets/listing.md); logo/screenshot are in `store-assets/`; run `./scripts/package.sh` to build the upload zip.

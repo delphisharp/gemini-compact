@@ -150,6 +150,7 @@ html:not([data-gc-off]) [data-test-id="user-query"] {
 html:not([data-gc-off]) [data-testid="user-prompt-bubble"] {
   padding: 10px 16px !important;
   border-radius: var(--g-bubble-radius) !important;
+  max-width: 100% !important;
 }
 
 html:not([data-gc-off]) [data-testid="user-prompt-bubble"],
@@ -176,5 +177,184 @@ html:not([data-gc-off]) [data-testid="user-prompt-bubble"] * {
 :root[data-g-chat-bg="1"]:not([data-gc-off]) [data-testid="chat-split-transcript-column"],
 :root[data-g-chat-bg="1"]:not([data-gc-off]) [data-chat-container],
 :root[data-g-chat-bg="1"]:not([data-gc-off]) [data-chat-scrollport] {
+  background-color: var(--g-chat-bg) !important;
+}
+
+
+/* 新版 UI 的思考/步骤区域兜底（旧版规则之外） */
+/* Fallback for the new UI thinking panel */
+html:not([data-gc-off]) [data-test-id="model-response"] spark-thinking-steps,
+html:not([data-gc-off]) [data-test-id="model-response"] .spark-thinking-container,
+html:not([data-gc-off]) [data-test-id="model-response"] model-thoughts,
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking-steps"],
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking-container"],
+html:not([data-gc-off]) [data-testid="model-response"] spark-thinking-steps,
+html:not([data-gc-off]) [data-testid="model-response"] .spark-thinking-container {
+  max-width: none !important;
+  width: auto !important;
+  margin-left: var(--g-content-pad-left) !important;
+  margin-right: 24px !important;
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking"] .gds-body-l,
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking"] .step-text,
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking"] .steps-list,
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking"] .step-row,
+html:not([data-gc-off]) [data-testid="model-response"] [class*="thinking"] .gds-body-l,
+html:not([data-gc-off]) [data-testid="model-response"] [class*="thinking"] .step-text,
+html:not([data-gc-off]) [data-testid="model-response"] [class*="thinking"] .steps-list,
+html:not([data-gc-off]) [data-testid="model-response"] [class*="thinking"] .step-row {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) [data-test-id="model-response"] [class*="thinking"] .step-text,
+html:not([data-gc-off]) [data-testid="model-response"] [class*="thinking"] .step-text {
+  padding: 4px 0 !important;
+}
+
+/* ==========================================================================
+   6. 旧版 Gemini UI 兼容（Brave 等浏览器 / legacy Angular 界面）
+      Legacy Gemini UI compatibility (e.g. Brave / classic Angular frontend)
+   ========================================================================== */
+
+html:not([data-gc-off]) .markdown.markdown-main-panel {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) .markdown.markdown-main-panel :is(p, span, b, strong, em, i, u, a, li, td, th, blockquote, div):not(button *):not(pre *):not(code *) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) .markdown.markdown-main-panel > *,
+html:not([data-gc-off]) .response-container-header,
+html:not([data-gc-off]) .response-container-footer,
+html:not([data-gc-off]) .response-footer {
+  max-width: none !important;
+  margin-left: var(--g-content-pad-left) !important;
+  margin-right: 24px !important;
+  margin-top: var(--g-block-gap) !important;
+}
+html:not([data-gc-off]) .markdown.markdown-main-panel > *:first-child {
+  margin-top: 0 !important;
+}
+html:not([data-gc-off]) .markdown.markdown-main-panel h1 { font-size: 1.5em !important; line-height: 1.45 !important; }
+html:not([data-gc-off]) .markdown.markdown-main-panel h2 { font-size: 1.3em !important; line-height: 1.45 !important; }
+html:not([data-gc-off]) .markdown.markdown-main-panel h3 { font-size: 1.15em !important; line-height: 1.45 !important; }
+html:not([data-gc-off]) .markdown.markdown-main-panel h4,
+html:not([data-gc-off]) .markdown.markdown-main-panel h5,
+html:not([data-gc-off]) .markdown.markdown-main-panel h6 { font-size: 1.05em !important; line-height: 1.45 !important; }
+html:not([data-gc-off]) .markdown.markdown-main-panel code,
+html:not([data-gc-off]) .markdown.markdown-main-panel pre { font-size: 0.92em !important; }
+html:not([data-gc-off]) .markdown.markdown-main-panel li {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+html:not([data-gc-off]) user-query {
+  max-width: none !important;
+  margin-left: var(--g-content-pad-left) !important;
+  margin-right: 24px !important;
+  width: auto !important;
+}
+html:not([data-gc-off]) user-query .user-query-bubble-with-background {
+  padding: 10px 16px !important;
+  border-radius: var(--g-bubble-radius) !important;
+  max-width: 100% !important;
+}
+html:not([data-gc-off]) user-query .query-text,
+html:not([data-gc-off]) user-query .query-text * {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) user-query .query-content,
+html:not([data-gc-off]) user-query .query-bubble-anchor,
+html:not([data-gc-off]) user-query .user-query-container {
+  justify-content: var(--g-user-query-align) !important;
+}
+html:not([data-gc-off]) user-query {
+  width: calc(100% - var(--g-content-pad-left) - 24px) !important;
+}
+html:not([data-gc-off]) user-query user-query-content,
+html:not([data-gc-off]) user-query .user-query-container {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+}
+html:not([data-gc-off]) user-query .query-content,
+html:not([data-gc-off]) user-query .query-bubble-anchor {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html:not([data-gc-off]) .input-area-container {
+  max-width: none !important;
+  width: 100% !important;
+}
+html:not([data-gc-off]) input-container {
+  padding-left: calc(var(--g-content-pad-left) + 12px) !important;
+  padding-right: 36px !important;
+}
+html:not([data-gc-off]) input-area-v2 {
+  border-radius: var(--g-input-radius) !important;
+  min-height: var(--g-input-min-height) !important;
+}
+html:not([data-gc-off]) .text-input-field.simplified-input-area {
+  min-height: var(--g-input-min-height) !important;
+  align-items: start !important;
+}
+html:not([data-gc-off]) .leading-actions-wrapper,
+html:not([data-gc-off]) .trailing-actions-wrapper {
+  align-self: start !important;
+}
+html:not([data-gc-off]) rich-textarea {
+  min-height: max(24px, calc(var(--g-input-min-height) - 54px)) !important;
+  max-height: var(--g-input-max-height) !important;
+  overflow-y: auto !important;
+}
+html:not([data-gc-off]) .ql-editor {
+  min-height: max(24px, calc(var(--g-input-min-height) - 70px)) !important;
+  max-height: var(--g-input-max-height) !important;
+}
+html:not([data-gc-off]) .ql-editor,
+html:not([data-gc-off]) .ql-editor * {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+
+html:not([data-gc-off]) spark-thinking-steps {
+  max-width: none !important;
+  width: auto !important;
+  margin-left: var(--g-content-pad-left) !important;
+  margin-right: 24px !important;
+}
+html:not([data-gc-off]) .spark-thinking-container {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) .spark-thinking-container .gds-body-l,
+html:not([data-gc-off]) .spark-thinking-container .step-text,
+html:not([data-gc-off]) .spark-thinking-container .steps-list,
+html:not([data-gc-off]) .spark-thinking-container .step-row {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+html:not([data-gc-off]) .spark-thinking-container .step-text {
+  padding: 4px 0 !important;
+}
+:root[data-g-bubble-bg="1"]:not([data-gc-off]) .user-query-bubble-with-background {
+  background-color: var(--g-bubble-bg) !important;
+}
+:root[data-g-chat-bg="1"]:not([data-gc-off]) main.chat-app,
+:root[data-g-chat-bg="1"]:not([data-gc-off]) chat-window,
+:root[data-g-chat-bg="1"]:not([data-gc-off]) .chat-container {
   background-color: var(--g-chat-bg) !important;
 }
