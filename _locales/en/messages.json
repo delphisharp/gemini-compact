@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Compact Gemini",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Make gemini.google.com compact and terminal-like: smaller fonts, left-aligned content, taller composer, plus configurable colors and language.",
+    "description": "Extension description"
+  },
+  "extActionTitle": {
+    "message": "Compact Gemini settings",
+    "description": "Toolbar button tooltip"
+  }
+}

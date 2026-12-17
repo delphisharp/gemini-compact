@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Gemini 紧凑布局 (Compact Gemini)",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "让 gemini.google.com 更紧凑、更像终端：更小字号、内容左对齐、更大的输入框，并支持自定义颜色与界面语言。",
+    "description": "扩展描述"
+  },
+  "extActionTitle": {
+    "message": "Gemini 紧凑布局设置",
+    "description": "工具栏按钮提示"
+  }
+}

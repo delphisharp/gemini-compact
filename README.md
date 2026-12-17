@@ -1,0 +1,131 @@
+# Compact Gemini · Gemini 紧凑布局
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned content, a wider/taller composer, and configurable colors & UI language. A pure-CSS Edge / Chromium Manifest V3 extension with a small settings popup.
+
+让 `gemini.google.com` 更紧凑、更接近终端阅读习惯：更小字号、内容左对齐、输入框更宽更高，并支持自定义颜色与中英文界面。Edge / Chromium Manifest V3 扩展，纯 CSS 注入 + 少量设置脚本。
+
+---
+
+## 简体中文
+
+### 功能
+
+- 正文与输入框字号可调（默认 14px，原版 17px）
+- 行高可调（默认 0 = 浏览器默认行高）
+- 取消 708px 居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
+- 输入框拉宽到整行，最小/最大高度、圆角可调（默认最小 110px、最大 320px、圆角 0）
+- 用户提问气泡紧凑化：对齐方式（左/右）、圆角（默认 0）可调
+- 可选自定义颜色：用户气泡背景色、会话区域背景色（默认关闭，保留 Gemini 明/暗主题原色）
+- 界面语言：跟随浏览器 / 简体中文 / English（扩展名称与描述也会随浏览器语言本地化）
+
+### 安装（Edge）
+
+1. 打开 `edge://extensions`
+2. 开启「开发人员模式」
+3. 点击「加载解压缩的扩展」，选择包含 `manifest.json` 的本目录
+4. 刷新 Gemini 标签页生效
+5. （可选）点击地址栏右侧拼图图标 🧩，把扩展固定到工具栏
+
+### 设置
+
+点击工具栏上的扩展图标打开设置面板：
+
+| 选项 | 默认值 | 说明 |
+| --- | --- | --- |
+| 正文字号 (px) | `14` | 正文和输入框字号 |
+| 行高 | `0` | `0` 表示浏览器默认行高；可填 `1.2`–`2.2` |
+| 字体族 | 留空 | 留空使用 Gemini 自带字体；可填 `monospace` 等 |
+| 内容左留白 (px) | `12` | 对话内容距左侧的留白 |
+| 输入框最小高度 (px) | `110` | 输入框默认高度 |
+| 输入框最大高度 (px) | `320` | 长文本自动增高上限，超出后内部滚动 |
+| 输入框圆角 (px) | `0` | 填 `9999` 可恢复胶囊形 |
+| 用户气泡对齐 | 左对齐 | 左对齐 / 右对齐 |
+| 用户气泡圆角 (px) | `0` | 原版为 40px |
+| 用户气泡背景色 | 关闭 | 勾选后用取色器自选颜色 |
+| 会话背景色 | 关闭 | 勾选后修改整个会话区域背景 |
+| 界面语言 | 跟随浏览器 | 跟随浏览器 / 简体中文 / English |
+
+设置修改后立即生效（已打开的 Gemini 标签页无需刷新），保存在扩展本地存储中；「恢复默认」可一键还原。
+
+### 说明
+
+- 只使用公开的 `data-test-id` / `data-testid` 钩子和结构选择器（`:has()`），不依赖 Gemini 混淆后的 class 名；如果 Google 大改 DOM，可能需要更新选择器。
+- 不修改页面 DOM、不发网络请求，仅申请 `storage` 权限用于保存设置。
+- 也可直接修改 `gemini-compact.css` 顶部的 CSS 变量作为默认值。
+
+### 目录结构
+
+```
+gemini-compact.css   # 注入的样式（默认值 + 布局规则）
+content.js           # 读取设置并实时覆盖 CSS 变量
+popup.html/css/js    # 设置面板（中英文）
+manifest.json        # Manifest V3
+_locales/            # 扩展名称/描述的中英文本地化
+```
+
+---
+
+## English
+
+### Features
+
+- Adjustable body & composer font size (default 14px, original 17px)
+- Adjustable line height (default 0 = browser default)
+- Removes the centered 708px column: conversation is left-aligned and fills available width, with configurable left padding (default 12px)
+- Full-width composer with configurable min/max height and border radius (defaults: min 110px, max 320px, radius 0)
+- Compact user prompt bubble: alignment (left/right) and radius (default 0) are configurable
+- Optional custom colors: user bubble background and conversation background (off by default so Gemini light/dark theme colors are preserved)
+- UI language: Browser default / 简体中文 / English (extension name & description are localized via `_locales`)
+
+### Install (Edge)
+
+1. Open `edge://extensions`
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select this folder (the one containing `manifest.json`)
+4. Reload the Gemini tab
+5. (Optional) Pin the extension from the puzzle icon 🧩 in the toolbar
+
+### Settings
+
+Click the extension icon in the toolbar to open the popup:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| Font size (px) | `14` | Body & composer font size |
+| Line height | `0` | `0` = browser default; accepts `1.2`–`2.2` |
+| Font family | empty | Empty = Gemini default font; e.g. `monospace` |
+| Content left padding (px) | `12` | Gap between conversation content and the left edge |
+| Composer min height (px) | `110` | Default composer height |
+| Composer max height (px) | `320` | Growth limit for long input, scrolls internally beyond it |
+| Composer radius (px) | `0` | Use `9999` for the original pill shape |
+| User bubble alignment | Left | Left / Right |
+| User bubble radius (px) | `0` | Original was 40px |
+| User bubble background | Off | Enable and pick any color |
+| Chat background | Off | Enable and pick any color for the conversation area |
+| Language | Browser default | Browser default / 简体中文 / English |
+
+Changes apply instantly to open Gemini tabs and are stored in extension local storage. Click **Reset** to restore defaults.
+
+### Notes
+
+- Uses public `data-test-id` / `data-testid` hooks and structural selectors (`:has()`), avoiding Gemini's obfuscated class names. Selectors may need updates if Google changes the DOM.
+- Does not modify page DOM or make network requests; only the `storage` permission is requested to persist settings.
+- You can also edit the CSS variables at the top of `gemini-compact.css` to change built-in defaults.
+
+### Project layout
+
+```
+gemini-compact.css   # Injected styles (defaults + layout rules)
+content.js           # Reads settings and overrides CSS variables live
+popup.html/css/js    # Settings popup (Chinese & English)
+manifest.json        # Manifest V3
+_locales/            # Localized extension name/description
+```
+
+---
+
+## License
+
+[MIT](LICENSE)

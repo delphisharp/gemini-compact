@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Gemini 紧凑布局 (Compact Gemini)
+   --------------------------------------------------------------------------
+   所有可调项都可以在扩展设置面板里修改；下面这些是默认值。
+   All options can be changed from the extension popup; values below are defaults.
+   ========================================================================== */
+
+:root {
+  /* 字体族，默认 inherit（Gemini 自带字体）/ Font family, inherit = Gemini default */
+  --g-font-family: inherit;
+
+  /* 正文/输入框字号，默认 14px（原版 17px）/ Font size, default 14px (original 17px) */
+  --g-font-size: 14px;
+
+  /* 正文行高，normal 表示浏览器默认 / Line height, normal = browser default */
+  --g-line-height: normal;
+
+  /* 对话内容左留白 / Left padding of the conversation */
+  --g-content-pad-left: 12px;
+
+  /* 输入框最小高度 / Composer min height */
+  --g-input-min-height: 110px;
+
+  /* 输入框最大高度，超出后内部滚动 / Composer max height, scrolls beyond this */
+  --g-input-max-height: 320px;
+
+  /* 输入框圆角，原版是 9999px（胶囊形）/ Composer border radius, original 9999px */
+  --g-input-radius: 0px;
+
+  /* 用户提问气泡位置：flex-start = 左对齐，flex-end = 右对齐（原版） */
+  /* User bubble alignment: flex-start = left, flex-end = right (original) */
+  --g-user-query-align: flex-start;
+
+  /* 用户提问气泡圆角，原版 40px / User bubble border radius, original 40px */
+  --g-bubble-radius: 0px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 对话内容：取消 708px 居中窄栏，改成左对齐 + 铺满可用宽度
+      Conversation: remove the centered 708px column, left-align and fill width
+   -------------------------------------------------------------------------- */
+div[style*="--x-maxWidth"]:has([data-testid="latest-turn-exchange"]) {
+  --x-maxWidth: none !important;
+  max-width: none !important;
+  width: auto !important;
+  margin-left: var(--g-content-pad-left) !important;
+  margin-right: 24px !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. 输入框：拉宽到整行，加高，圆角可调
+      Composer: full width, taller, configurable radius
+   -------------------------------------------------------------------------- */
+div[style*="--x-maxWidth"]:has([data-test-id="prompt-input"]) {
+  --x-maxWidth: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+form:has([data-test-id="prompt-input"]) > div {
+  border-radius: var(--g-input-radius) !important;
+  min-height: var(--g-input-min-height) !important;
+  padding: 12px !important;
+  align-items: start !important;
+}
+
+/* 可输入区域：最小高度随输入框整体高度联动，长文本自动增高到上限 */
+/* Editable area: min height follows the composer height, grows up to the max */
+form [data-test-id="prompt-input"] {
+  min-height: max(24px, calc(var(--g-input-min-height) - 54px)) !important;
+  max-height: var(--g-input-max-height) !important;
+  overflow-y: auto !important;
+  font-family: var(--g-font-family) !important;
+}
+
+form [data-test-id="prompt-input"],
+form [data-test-id="prompt-input"] * {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. 正文字号：Gemini 把字号写在叶子 span 上，需要统一压下来
+      Response typography: Gemini sets font-size on leaf spans, override them all
+   -------------------------------------------------------------------------- */
+[data-test-id="model-response"] [data-inline-copy-host] {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+
+[data-test-id="model-response"] [data-inline-copy-host]
+  :is(p, span, b, strong, em, i, u, a, li, td, th, blockquote, div):not(button *):not(pre *) {
+  font-size: inherit !important;
+  font-family: var(--g-font-family) !important;
+}
+
+/* 标题按比例缩放，保持层级 / Scale headings proportionally */
+[data-test-id="model-response"] [data-inline-copy-host] h1 {
+  font-size: 1.5em !important;
+  line-height: 1.45 !important;
+}
+[data-test-id="model-response"] [data-inline-copy-host] h2 {
+  font-size: 1.3em !important;
+  line-height: 1.45 !important;
+}
+[data-test-id="model-response"] [data-inline-copy-host] h3 {
+  font-size: 1.15em !important;
+  line-height: 1.45 !important;
+}
+[data-test-id="model-response"] [data-inline-copy-host] h4,
+[data-test-id="model-response"] [data-inline-copy-host] h5,
+[data-test-id="model-response"] [data-inline-copy-host] h6 {
+  font-size: 1.05em !important;
+  line-height: 1.45 !important;
+}
+
+/* 行内代码和代码块略小一点 / Slightly smaller inline code and code blocks */
+[data-test-id="model-response"] [data-inline-copy-host] code,
+[data-test-id="model-response"] [data-inline-copy-host] pre {
+  font-size: 0.92em !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. 用户提问气泡：紧凑内边距、可调圆角、可选背景色
+      User bubble: compact padding, configurable radius and optional background
+   -------------------------------------------------------------------------- */
+[data-test-id="user-query"] {
+  align-items: var(--g-user-query-align) !important;
+}
+
+[data-testid="user-prompt-bubble"] {
+  padding: 10px 16px !important;
+  border-radius: var(--g-bubble-radius) !important;
+}
+
+[data-testid="user-prompt-bubble"],
+[data-testid="user-prompt-bubble"] * {
+  font-size: var(--g-font-size) !important;
+  line-height: var(--g-line-height) !important;
+  font-family: var(--g-font-family) !important;
+}
+
+/* 仅在用户开启自定义颜色时覆盖，默认保留 Gemini 明/暗主题原色 */
+/* Only override colors when enabled; otherwise keep Gemini light/dark theme colors */
+:root[data-g-bubble-bg="1"] [data-testid="user-prompt-bubble"] {
+  background-color: var(--g-bubble-bg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. 会话区域背景色（可选，仅开启时覆盖）
+      Conversation background color (optional, only when enabled)
+   -------------------------------------------------------------------------- */
+:root[data-g-chat-bg="1"] main.chat-app,
+:root[data-g-chat-bg="1"] [data-test-id="chat-container"],
+:root[data-g-chat-bg="1"] [data-testid="chat-container"],
+:root[data-g-chat-bg="1"] [data-testid="chat-split-layout"],
+:root[data-g-chat-bg="1"] [data-testid="chat-split-transcript-column"],
+:root[data-g-chat-bg="1"] [data-chat-container],
+:root[data-g-chat-bg="1"] [data-chat-scrollport] {
+  background-color: var(--g-chat-bg) !important;
+}
