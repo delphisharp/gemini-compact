@@ -18,6 +18,9 @@
   /* 对话内容左留白 / Left padding of the conversation */
   --g-content-pad-left: 12px;
 
+  /* 段落/标题/代码块之间的间距 / Spacing between paragraphs, headings and code blocks */
+  --g-block-gap: 10px;
+
   /* 输入框最小高度 / Composer min height */
   --g-input-min-height: 110px;
 
@@ -96,6 +99,16 @@ form [data-test-id="prompt-input"] * {
   :is(p, span, b, strong, em, i, u, a, li, td, th, blockquote, div):not(button *):not(pre *) {
   font-size: inherit !important;
   font-family: var(--g-font-family) !important;
+}
+
+/* 统一段落、标题、列表、代码块之间的间距（Gemini 默认标题/代码块前是 40px） */
+/* Unify block spacing (Gemini defaults to 40px before headings/code blocks) */
+[data-test-id="model-response"] [data-inline-copy-host] > div {
+  margin-top: var(--g-block-gap) !important;
+}
+
+[data-test-id="model-response"] [data-inline-copy-host] > div:first-child {
+  margin-top: 0 !important;
 }
 
 /* 标题按比例缩放，保持层级 / Scale headings proportionally */

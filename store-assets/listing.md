@@ -14,6 +14,7 @@ Compact Gemini makes gemini.google.com denser and closer to a terminal-style rea
 Features:
 - Adjustable font size (default 14px) and line height (default 0 = tightest, CSS line-height 1)
 - Removes the centered narrow column: content is left-aligned and fills the available width, with adjustable left padding (default 12px)
+- Uniform adjustable spacing between paragraphs, headings, lists and code blocks (default 10px)
 - Full-width composer with adjustable min/max height (default 110px / 320px) and border radius (default 0)
 - User prompt bubbles: adjustable left/right alignment and border radius (default 0), optional custom background color
 - Optional custom background color for the whole conversation area
@@ -49,6 +50,7 @@ Privacy:
 功能：
 - 正文字号（默认 14px）与行高（默认 0 = 最紧凑，映射为 CSS line-height 1）可调
 - 取消居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
+- 段落、标题、列表、代码块之间的间距统一可调（默认 10px，修正原版大间距）
 - 输入框拉宽到整行，最小/最大高度（默认 110px / 320px）与圆角（默认 0）可调
 - 用户提问气泡：左/右对齐、圆角（默认 0）可调，可选自定义背景色
 - 可选自定义整个会话区域背景色
@@ -76,5 +78,5 @@ Privacy:
 | --- | --- | --- |
 | Store logo 300×300 PNG | `store-assets/logo-300.png` | G top-left, C bottom-right |
 | Screenshot 1280×800 PNG | `store-assets/screenshot-1280x800.png` | Clean Gemini page, sidebar hidden |
-| Package zip | `dist/gemini-compact-v1.2.1.zip` | Built by `./scripts/package.sh` |
+| Package zip | `dist/gemini-compact-v1.2.2.zip` | Built by `./scripts/package.sh` |
 | Privacy policy URL | `https://github.com/delphisharp/gemini-compact/blob/main/PRIVACY.md` | |

@@ -4,6 +4,7 @@ const DEFAULTS = {
   font_size: '14',
   line_height: '0',
   content_pad_left: '12',
+  block_gap: '10',
   input_min_height: '110',
   input_max_height: '320',
   input_radius: '0',
@@ -18,7 +19,7 @@ const DEFAULTS = {
 };
 
 const FIELDS = [
-  'font_size', 'line_height', 'content_pad_left',
+  'font_size', 'line_height', 'content_pad_left', 'block_gap',
   'input_min_height', 'input_max_height', 'input_radius',
   'user_align', 'bubble_radius', 'font_family',
   'language'
@@ -40,6 +41,7 @@ const I18N = {
     fontFamily: '字体族',
     fontFamilyPlaceholder: '留空 = Gemini 默认字体',
     contentPadLeft: '内容左留白 (px)',
+    blockGap: '段落间距 (px)',
     inputMinHeight: '输入框最小高度 (px)',
     inputMaxHeight: '输入框最大高度 (px)',
     inputRadius: '输入框圆角 (px)',
@@ -63,6 +65,7 @@ const I18N = {
     fontFamily: 'Font family',
     fontFamilyPlaceholder: 'Empty = Gemini default font',
     contentPadLeft: 'Content left padding (px)',
+    blockGap: 'Block spacing (px)',
     inputMinHeight: 'Composer min height (px)',
     inputMaxHeight: 'Composer max height (px)',
     inputRadius: 'Composer radius (px)',
@@ -159,17 +162,21 @@ function saveSoon() {
 }
 
 function init() {
-  chrome.storage.local.get('geminiCompact', (res) => {
-    const saved = res && res.geminiCompact;
-    if (saved && saved.version === SETTINGS_VERSION) {
-      fill(Object.assign({}, DEFAULTS, saved));
-    } else {
-      // 旧版本设置或首次使用：写入新的默认值
-      // Old settings or first run: migrate to the new defaults
-      fill(DEFAULTS);
-      chrome.storage.local.set({ geminiCompact: Object.assign({ version: SETTINGS_VERSION }, DEFAULTS) });
-    }
-  });
+  try {
+    chrome.storage.local.get('geminiCompact', (res) => {
+      const saved = res && res.geminiCompact;
+      if (saved && saved.version === SETTINGS_VERSION) {
+        fill(Object.assign({}, DEFAULTS, saved));
+      } else {
+        // 旧版本设置或首次使用：写入新的默认值
+        // Old settings or first run: migrate to the new defaults
+        fill(DEFAULTS);
+        chrome.storage.local.set({ geminiCompact: Object.assign({ version: SETTINGS_VERSION }, DEFAULTS) });
+      }
+    });
+  } catch (e) {
+    fill(DEFAULTS);
+  }
 
   for (const key of FIELDS) {
     const el = document.getElementById(key);
@@ -205,4 +212,8 @@ function init() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

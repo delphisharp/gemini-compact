@@ -3,7 +3,7 @@
 body {
   width: 340px;
   margin: 0;
-  padding: 12px 14px;
+  padding: 10px 14px;
   font: 13px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: #1f1f1f;
   background: #fff;
@@ -13,7 +13,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 h1 {
@@ -36,7 +36,7 @@ h1 {
 main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .row {
@@ -77,7 +77,7 @@ main {
   background-color: #fff;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6368' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("icons/chevron-down.svg");
   background-repeat: no-repeat;
   background-position: right 8px center;
   cursor: pointer;
@@ -128,8 +128,19 @@ hr {
 }
 
 footer {
-  margin-top: 10px;
+  margin-top: 8px;
   color: #888;
   font-size: 11px;
   line-height: 1.4;
+}
+
+/* 作为「扩展选项」在普通标签页打开时的居中卡片样式 */
+@media (min-width: 500px) {
+  html { background: #f5f6f7; }
+  body {
+    margin: 28px auto;
+    border: 1px solid #e3e4e6;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
 }

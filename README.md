@@ -15,6 +15,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 - 正文与输入框字号可调（默认 14px，原版 17px）
 - 行高可调（默认 0 = 最小行高，映射为 CSS `line-height: 1`）
 - 取消 708px 居中窄栏：对话内容左对齐并铺满可用宽度，左留白可调（默认 12px）
+- 段落/标题/列表/代码块间距统一可调（默认 10px，修正 Gemini 默认 40px 的大间距）
 - 输入框拉宽到整行，最小/最大高度、圆角可调（默认最小 110px、最大 320px、圆角 0）
 - 用户提问气泡紧凑化：对齐方式（左/右）、圆角（默认 0）可调
 - 可选自定义颜色：用户气泡背景色、会话区域背景色（默认关闭，保留 Gemini 明/暗主题原色）
@@ -38,6 +39,7 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 | 行高 | `0` | 默认 0 = 最小行高（映射为 CSS `line-height: 1`）；可填 1–2.2 |
 | 字体族 | 留空 | 留空使用 Gemini 自带字体；可填 `monospace` 等 |
 | 内容左留白 (px) | `12` | 对话内容距左侧的留白 |
+| 段落间距 (px) | `10` | 段落、标题、列表、代码块之间的间距（原版标题/代码块前为 40px） |
 | 输入框最小高度 (px) | `110` | 输入框默认高度 |
 | 输入框最大高度 (px) | `320` | 长文本自动增高上限，超出后内部滚动 |
 | 输入框圆角 (px) | `0` | 填 `9999` 可恢复胶囊形 |
@@ -48,6 +50,8 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 | 界面语言 | 跟随浏览器 | 跟随浏览器 / 简体中文 / English |
 
 设置修改后立即生效（已打开的 Gemini 标签页无需刷新），保存在扩展本地存储中；「恢复默认」可一键还原。
+
+如果偶尔点击工具栏图标没有弹出设置面板，可在 `edge://extensions` 的扩展详情里点「扩展选项」，或在扩展图标右键菜单里打开设置页（普通标签页形式），效果相同。
 
 ### 说明
 
@@ -82,6 +86,7 @@ PRIVACY.md           # 隐私政策（中英文）
 - Adjustable body & composer font size (default 14px, original 17px)
 - Adjustable line height (default 0 = minimum line height, mapped to CSS `line-height: 1`)
 - Removes the centered 708px column: conversation is left-aligned and fills available width, with configurable left padding (default 12px)
+- Uniform configurable spacing between paragraphs, headings, lists, and code blocks (default 10px, fixes Gemini's 40px gaps)
 - Full-width composer with configurable min/max height and border radius (defaults: min 110px, max 320px, radius 0)
 - Compact user prompt bubble: alignment (left/right) and radius (default 0) are configurable
 - Optional custom colors: user bubble background and conversation background (off by default so Gemini light/dark theme colors are preserved)
@@ -105,6 +110,7 @@ Click the extension icon in the toolbar to open the popup:
 | Line height | `0` | Default 0 = minimum line height (maps to CSS `line-height: 1`); accepts 1–2.2 |
 | Font family | empty | Empty = Gemini default font; e.g. `monospace` |
 | Content left padding (px) | `12` | Gap between conversation content and the left edge |
+| Block spacing (px) | `10` | Spacing between paragraphs, headings, lists and code blocks (original 40px before headings/code) |
 | Composer min height (px) | `110` | Default composer height |
 | Composer max height (px) | `320` | Growth limit for long input, scrolls internally beyond it |
 | Composer radius (px) | `0` | Use `9999` for the original pill shape |
@@ -115,6 +121,8 @@ Click the extension icon in the toolbar to open the popup:
 | Language | Browser default | Browser default / 简体中文 / English |
 
 Changes apply instantly to open Gemini tabs and are stored in extension local storage. Click **Reset** to restore defaults.
+
+If the toolbar popup occasionally does not appear, open the settings via **Extension options** on `edge://extensions` or the extension icon's right-click menu; it opens the same settings page in a normal tab.
 
 ### Notes
 
