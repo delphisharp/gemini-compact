@@ -65,15 +65,21 @@
 
 > 无需登录或特殊账号。安装后打开 https://gemini.google.com（任意对话或新对话），点击工具栏扩展图标打开设置面板。修改字号、行高、输入框高度/圆角、对齐方式或颜色后立即生效，刷新页面后设置仍保留。扩展仅在 gemini.google.com 注入 CSS，并在本地保存设置。
 
-## 5.1 已提交记录（v1.2.5）
+## 5.1 已发布记录（v1.2.5 已上架）
 
+- 商店链接：<https://microsoftedge.microsoft.com/addons/detail/lnekclhkahdfjcgafihplplfjdlbffdm>
 - Store ID：`0RDCKDWDJT7F`
 - Product ID：`cdeae80f-896f-4b03-8c45-b7a36aade4e3`
 - CRX ID：`lnekclhkahdfjcgafihplplfjdlbffdm`
-- 状态：In review（提交于 2026-12-17，微软审核约需 7 个工作日）
-- 商店链接上架后可在扩展概览页获取
+- Public key（公开，不是 API 密钥）：
 
-以后配置 GitHub Actions 自动发布时，`EDGE_PRODUCT_ID` 直接填上面的 Product ID。
+  ```text
+  MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkRUBxAZKyzvJETeE3tx6QFhU9rViIc2lmFDCNvPanmJNLXgQsVNvUOPi2MedpGeDKSx24eBp/2FwDNYWr5sqbHVaww/R7wZR+950GC+jLRhjVpF2S/9suyx3waCbvKjaMHRr8OhJE2tvk/zgVdz/hGhH3hfmQ1+kL23M6d5HxzIWqAdvkORqSSsL2zvSM/ruwXQVl35Ihf9Z/6ZUQUzyfxmGJunQh7dD3GHYAdo1PpJcgqupfRzpGDkwPTtaWMAZ7P4EjfGVjh7W/k6Ko9WkZhbVGBIyFIFw246crlbspCkOV/H/M6rupMNGciHKHy5ixGDV5NUvYLuIiw7Nbwt8EwIDAQAB
+  ```
+
+- 状态：Live（已通过审核并上架；商店当前版本 `1.2.5`，仓库最新版本 `1.2.6`）
+
+以后配置 GitHub Actions 自动发布时，`EDGE_PRODUCT_ID` 直接填上面的 Product ID。仓库的 `.env`（本地、已忽略）与 `.env.example` 已记录上述公开标识；`EDGE_CLIENT_ID` / `EDGE_API_KEY` 只保存在本地 `.env` 和 GitHub Actions Secrets 中。
 
 ### 凭证分类与安全
 

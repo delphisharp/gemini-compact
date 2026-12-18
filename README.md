@@ -1,6 +1,6 @@
 # Compact Gemini · Gemini 紧凑布局
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install-blue)](https://microsoftedge.microsoft.com/addons/detail/lnekclhkahdfjcgafihplplfjdlbffdm)
 
 Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned content, a wider/taller composer, and configurable colors & UI language. A pure-CSS Edge / Chromium Manifest V3 extension with a small settings popup.
 
@@ -22,6 +22,10 @@ Make `gemini.google.com` compact and terminal-like: smaller fonts, left-aligned 
 - 界面语言：跟随浏览器 / 简体中文 / English（扩展名称与描述也会随浏览器语言本地化）
 
 ### 安装（Edge）
+
+**从商店安装**：打开 [Microsoft Edge 加载项商店页面](https://microsoftedge.microsoft.com/addons/detail/lnekclhkahdfjcgafihplplfjdlbffdm) 点击「获取」。
+
+**从源码加载（开发版）**：
 
 1. 打开 `edge://extensions`
 2. 开启「开发人员模式」
@@ -95,6 +99,10 @@ PRIVACY.md           # 隐私政策（中英文）
 - UI language: Browser default / 简体中文 / English (extension name & description are localized via `_locales`)
 
 ### Install (Edge)
+
+**From the store**: open the [Microsoft Edge Add-ons listing](https://microsoftedge.microsoft.com/addons/detail/lnekclhkahdfjcgafihplplfjdlbffdm) and click **Get**.
+
+**Load from source (development build)**:
 
 1. Open `edge://extensions`
 2. Enable **Developer mode**
