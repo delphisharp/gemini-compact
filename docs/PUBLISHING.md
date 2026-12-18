@@ -77,7 +77,7 @@
   MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkRUBxAZKyzvJETeE3tx6QFhU9rViIc2lmFDCNvPanmJNLXgQsVNvUOPi2MedpGeDKSx24eBp/2FwDNYWr5sqbHVaww/R7wZR+950GC+jLRhjVpF2S/9suyx3waCbvKjaMHRr8OhJE2tvk/zgVdz/hGhH3hfmQ1+kL23M6d5HxzIWqAdvkORqSSsL2zvSM/ruwXQVl35Ihf9Z/6ZUQUzyfxmGJunQh7dD3GHYAdo1PpJcgqupfRzpGDkwPTtaWMAZ7P4EjfGVjh7W/k6Ko9WkZhbVGBIyFIFw246crlbspCkOV/H/M6rupMNGciHKHy5ixGDV5NUvYLuIiw7Nbwt8EwIDAQAB
   ```
 
-- 状态：Live（已通过审核并上架；商店当前版本 `1.2.5`，仓库最新版本 `1.2.6`）
+- 状态：v1.2.5 已通过审核并上架（Live）；v1.2.6 已于 2026-12-18 通过 GitHub Actions 自动上传并提交认证（In review）
 
 以后配置 GitHub Actions 自动发布时，`EDGE_PRODUCT_ID` 直接填上面的 Product ID。仓库的 `.env`（本地、已忽略）与 `.env.example` 已记录上述公开标识；`EDGE_CLIENT_ID` / `EDGE_API_KEY` 只保存在本地 `.env` 和 GitHub Actions Secrets 中。
 
